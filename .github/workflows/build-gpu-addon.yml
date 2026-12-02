@@ -135,6 +135,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python3 wuji/patches/adrenometal/patch_frontend_xr10.py UniXNU/drivers/AdrenoMetal/NativeBridgeMetalFrontend.mm
           cd UniXNU
           python3 scripts/build-adreno-metal-bridge.py --target "${{ inputs.target }}"
           python3 scripts/build-adreno-metal-plugin.py --target "${{ inputs.target }}" --no-replay --reuse-bridge
